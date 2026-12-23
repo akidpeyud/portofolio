@@ -7,7 +7,9 @@
 /* Stasiun Peluncuran */
 .heroName {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
   color: var(--color-accent);
 }
 
@@ -31,8 +33,11 @@
 
 .btnPrimary,
 .btnSecondary {
-  display: inline-block;
-  padding: 0.6rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 0.95rem;
   font-family: var(--font-heading);
   font-size: 0.5625rem;
   text-decoration: none;
@@ -230,7 +235,8 @@
 
 /* Satelit Komunikasi */
 .emailLine {
-  font-size: 0.95rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
   color: var(--color-akid-light);
 }
 

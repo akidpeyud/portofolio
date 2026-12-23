@@ -1,6 +1,6 @@
 .wrapper {
-  width: 52px;
-  height: 52px;
+  height: 84px;
+  width: calc(84px * 324 / 272);
   flex-shrink: 0;
   display: flex;
   align-items: flex-end;
@@ -8,30 +8,20 @@
 }
 
 .spriteBox {
-  width: 48px;
-  height: 48px;
-}
-
-.svg {
   width: 100%;
   height: 100%;
-  display: block;
 }
 
 .spriteSheet {
   width: 100%;
   height: 100%;
   background-repeat: no-repeat;
+  background-size: 600% 100%;
 }
 
 @media (min-width: 768px) {
   .wrapper {
-    width: 64px;
-    height: 64px;
-  }
-
-  .spriteBox {
-    width: 60px;
-    height: 60px;
+    height: 120px;
+    width: calc(120px * 324 / 272);
   }
 }

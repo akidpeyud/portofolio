@@ -4,39 +4,29 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background-color: var(--color-akid-main);
+  background-color: var(--color-night);
+}
+
+.starsTrack {
+  position: absolute;
+  inset: -6% 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.starsTile {
+  width: 100%;
+  height: 56%;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.starsTileMirrored {
+  transform: scaleY(-1);
 }
 
 .skyLayer {
-  position: absolute;
-  inset: 0;
-}
-
-.skyMorning {
-  background: linear-gradient(180deg, var(--color-akid-light) 0%, var(--color-akid-main) 100%);
-}
-
-.skyAfternoon {
-  background: linear-gradient(180deg, var(--color-akid-main) 0%, var(--color-akid-dark) 100%);
-}
-
-.skyDusk {
-  background: linear-gradient(180deg, var(--color-akid-dark) 0%, var(--color-night) 100%);
-}
-
-.skyNight {
-  background: var(--color-night);
-}
-
-.celestial {
-  position: absolute;
-  right: 10%;
-  top: 4.5rem;
-  width: 56px;
-  height: 56px;
-}
-
-.stars {
   position: absolute;
   inset: 0;
 }
@@ -47,11 +37,10 @@
   display: block;
 }
 
-@media (min-width: 768px) {
-  .celestial {
-    right: 14%;
-    top: 5rem;
-    width: 72px;
-    height: 72px;
-  }
+.shootingStar {
+  position: absolute;
+  top: 14%;
+  left: -10%;
+  width: 48px;
+  height: 16px;
 }

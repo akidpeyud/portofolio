@@ -3,7 +3,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import {
   ForegroundLayerArt,
   MidgroundLayerArt,
-  SkyLayerArt,
 } from '../components/PixelArtLayers';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { LevelContent } from './LevelContent';
@@ -19,13 +18,21 @@ export function LevelSection({ level, portfolioData, isLoading, loadError }) {
     offset: ['start end', 'end start'],
   });
 
-  const skyRange = shouldReduceMotion ? 0 : 18;
-  const midRange = shouldReduceMotion ? 0 : isDesktop ? 42 : 16;
-  const frontRange = shouldReduceMotion ? 0 : isDesktop ? 68 : 0;
+  // Layer 1 (bg-stars) ada di SkyBackdrop dengan kecepatan paling lambat.
+  // Layer 3 (planet) & Layer 4 (asteroid/satelit depan) bergerak pelan tanpa menutupi konten.
+  const planetRange = shouldReduceMotion ? 0 : isDesktop ? 44 : 18;
+  const frontRange = shouldReduceMotion ? 0 : isDesktop ? 34 : 14;
 
-  const skyY = useTransform(scrollYProgress, [0, 1], [-skyRange, skyRange]);
-  const midY = useTransform(scrollYProgress, [0, 1], [-midRange, midRange]);
-  const frontY = useTransform(scrollYProgress, [0, 1], [-frontRange, frontRange]);
+  const planetY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [-planetRange, planetRange]
+  );
+  const frontY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [-frontRange, frontRange]
+  );
 
   return (
     <section
@@ -34,18 +41,14 @@ export function LevelSection({ level, portfolioData, isLoading, loadError }) {
       className={styles.section}
       aria-labelledby={`${level.id}-title`}
     >
-      {isDesktop && (
-        <motion.div className={styles.parallaxSky} style={{ y: skyY }}>
-          <SkyLayerArt levelId={level.id} />
-        </motion.div>
-      )}
-
-      <motion.div className={styles.parallaxMid} style={{ y: midY }}>
-        <MidgroundLayerArt levelId={level.id} />
+      {/* Layer 3 Parallax: Planet besar tiap level */}
+      <motion.div className={styles.parallaxMid} style={{ y: planetY }}>
+        <MidgroundLayerArt levelId={level.id} isDesktop={isDesktop} />
       </motion.div>
 
+      {/* Layer 4 Parallax: Asteroid & satelit di depan (paling cepat) */}
       <motion.div className={styles.parallaxFront} style={{ y: frontY }}>
-        <ForegroundLayerArt levelId={level.id} />
+        <ForegroundLayerArt levelId={level.id} isDesktop={isDesktop} />
       </motion.div>
 
       <div className={styles.content}>
