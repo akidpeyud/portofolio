@@ -1,3 +1,5 @@
+import simerahKojaImg from "../assets/projects/simerahkoja.webp";
+
 export const HERO_DATA = {
   name: "Andika Dwi Putra",
   role: "Informatics Engineering Student | Full-Stack Developer | WebGIS & Data Enthusiast",
@@ -20,7 +22,7 @@ export const ABOUT_DATA = {
     "Full Stack Engineer Intern di Dinas Pemadam Kebakaran dan Penyelamatan Kota Jambi (Agustus 2026 – November 2026). Project Administrator (freelance) di PT Mora Telematika Indonesia Tbk (April 2026 – sekarang). Data Annotator (paruh waktu) di ADVANCE.AI (November 2021 – November 2025).",
   specialization:
     "Pengembangan web full-stack, sistem spasial (WebGIS), dan perancangan database, didukung ketelitian dalam validasi data dan dokumentasi teknis.",
-  cvUrl: "satelit-komunikasi",
+  cvUrl: "/cv-andika.pdf",
   cvLabel: "Unduh CV",
   inventory: [
     { name: "PHP 8.3", category: "Bahasa" },
@@ -42,6 +44,7 @@ export const QUESTS_DATA = [
     title: "SIMERAH KOJA",
     summary:
       "Sistem informasi dan WebGIS terintegrasi untuk Dinas Pemadam Kebakaran dan Penyelamatan Kota Jambi.",
+    imageUrl: simerahKojaImg,
     imageAlt: "Ilustrasi proyek SIMERAH KOJA",
     accent: "#83D7EA",
     problem:

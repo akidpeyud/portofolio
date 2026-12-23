@@ -54,8 +54,7 @@ export function QuestModal({ quest, onClose }) {
             <img
               src={quest.imageUrl}
               alt={quest.imageAlt}
-              className={`${styles.previewSvg} pixelated`}
-              style={{ objectFit: 'cover' }}
+              className={styles.previewImg}
             />
           ) : (
             <svg

@@ -8,7 +8,13 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 import { LevelContent } from './LevelContent';
 import styles from './LevelSection.module.css';
 
-export function LevelSection({ level, portfolioData, isLoading, loadError }) {
+export function LevelSection({
+  level,
+  portfolioData,
+  isLoading,
+  loadError,
+  onModalOpenChange,
+}) {
   const sectionRef = useRef(null);
   const isDesktop = useMediaQuery('(min-width: 768px)');
   const shouldReduceMotion = useReducedMotion();
@@ -75,6 +81,7 @@ export function LevelSection({ level, portfolioData, isLoading, loadError }) {
             portfolioData={portfolioData}
             isLoading={isLoading}
             loadError={loadError}
+            onModalOpenChange={onModalOpenChange}
           />
         </motion.article>
       </div>

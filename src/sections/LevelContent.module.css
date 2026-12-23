@@ -128,18 +128,27 @@
 
 .questThumb {
   width: 100%;
-  height: 54px;
+  height: 104px;
+  padding: 0.65rem;
   border: 2px solid var(--color-night);
   background-color: var(--color-night);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
-.questSvg,
+.questSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .questImg {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .questTitle {

@@ -1,6 +1,6 @@
 .wrapper {
-  height: 84px;
-  width: calc(84px * 324 / 272);
+  height: var(--akid-height, 104px);
+  width: calc(var(--akid-height, 104px) * 324 / 272);
   flex-shrink: 0;
   display: flex;
   align-items: flex-end;
@@ -21,7 +21,7 @@
 
 @media (min-width: 768px) {
   .wrapper {
-    height: 120px;
-    width: calc(120px * 324 / 272);
+    height: var(--akid-height-desktop, 156px);
+    width: calc(var(--akid-height-desktop, 156px) * 324 / 272);
   }
 }

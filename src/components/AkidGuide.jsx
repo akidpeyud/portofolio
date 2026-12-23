@@ -64,12 +64,23 @@ function AkidDialogBox({ currentLevel, onNextLevel, shouldReduceMotion }) {
     : fullText.slice(0, charCount);
 
   return (
-    <div className={styles.dialogBox}>
+    <div className={styles.dialogBox} onClick={handleSkipTyping}>
       <div className={styles.header}>
         <span className={styles.speaker}>
           AKID • {currentLevel.name.toUpperCase()}
         </span>
-        {isTyping && <span className={styles.tapHint}>Tap untuk lewati</span>}
+        {isTyping && (
+          <button
+            type="button"
+            className={styles.tapHint}
+            onClick={(event) => {
+              event.stopPropagation();
+              handleSkipTyping();
+            }}
+          >
+            Tap untuk lewati
+          </button>
+        )}
       </div>
 
       <button
@@ -85,7 +96,10 @@ function AkidDialogBox({ currentLevel, onNextLevel, shouldReduceMotion }) {
         <button
           type="button"
           className={styles.nextButton}
-          onClick={handleNext}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleNext();
+          }}
         >
           Lanjut
         </button>
@@ -94,7 +108,7 @@ function AkidDialogBox({ currentLevel, onNextLevel, shouldReduceMotion }) {
   );
 }
 
-export function AkidGuide({ levels }) {
+export function AkidGuide({ levels, isModalOpen = false }) {
   const levelIds = getLevelIds(levels);
   const { isWalking, facing, activeLevelId } = useAkidScrollState(levelIds);
   const shouldReduceMotion = useReducedMotion();
@@ -116,7 +130,10 @@ export function AkidGuide({ levels }) {
   };
 
   return (
-    <aside className={styles.dock} aria-label="Pemandu Akid">
+    <aside
+      className={`${styles.dock} ${isModalOpen ? styles.dockRight : ''}`}
+      aria-label="Pemandu Akid"
+    >
       <div className={styles.inner}>
         <AkidSprite isWalking={isWalking} facing={facing} />
         <AkidDialogBox

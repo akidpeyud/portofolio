@@ -27,7 +27,7 @@ function PixelSkyPlate({ topColor, midColor, bottomColor }) {
   );
 }
 
-export function SkyBackdrop() {
+export function SkyBackdrop({ deepSpaceOnly = false }) {
   const { scrollYProgress } = useScroll();
   const shouldReduceMotion = useReducedMotion();
   const isDesktop = useMediaQuery('(min-width: 768px)');
@@ -66,28 +66,32 @@ export function SkyBackdrop() {
         )}
       </motion.div>
 
-      {/* Pita warna atmosfer pixel bertingkat (bukan gradasi halus) */}
-      <motion.div
-        className={styles.skyLayer}
-        style={{ opacity: atmosphereOpacity }}
-      >
-        <PixelSkyPlate
-          topColor="#83D7EA"
-          midColor="#4688BD"
-          bottomColor="#304B8E"
-        />
-      </motion.div>
+      {/* Pita warna atmosfer pixel bertingkat (disembunyikan saat mode luar angkasa penuh) */}
+      {!deepSpaceOnly && (
+        <>
+          <motion.div
+            className={styles.skyLayer}
+            style={{ opacity: atmosphereOpacity }}
+          >
+            <PixelSkyPlate
+              topColor="#83D7EA"
+              midColor="#4688BD"
+              bottomColor="#304B8E"
+            />
+          </motion.div>
 
-      <motion.div
-        className={styles.skyLayer}
-        style={{ opacity: midOrbitOpacity }}
-      >
-        <PixelSkyPlate
-          topColor="#304B8E"
-          midColor="#1D2758"
-          bottomColor="#0B1030"
-        />
-      </motion.div>
+          <motion.div
+            className={styles.skyLayer}
+            style={{ opacity: midOrbitOpacity }}
+          >
+            <PixelSkyPlate
+              topColor="#304B8E"
+              midColor="#1D2758"
+              bottomColor="#0B1030"
+            />
+          </motion.div>
+        </>
+      )}
 
       {/* Sesekali ada bintang jatuh (SVG pixel, hanya desktop & saat motion aktif) */}
       {isDesktop && !shouldReduceMotion && (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { QuestModal } from '../components/QuestModal';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import styles from './LevelContent.module.css';
@@ -75,8 +75,39 @@ function HomePlanetContent({ about }) {
   );
 }
 
-function AsteroidBeltContent({ quests }) {
+function AsteroidBeltContent({ quests, onModalOpenChange }) {
   const [selectedQuest, setSelectedQuest] = useState(null);
+
+  const handleOpenQuest = (quest) => {
+    setSelectedQuest(quest);
+    onModalOpenChange?.(true);
+  };
+
+  const handleCloseQuest = () => {
+    setSelectedQuest(null);
+    onModalOpenChange?.(false);
+  };
+
+  useEffect(() => {
+    if (!selectedQuest) return undefined;
+
+    const sectionEl = document.getElementById('sabuk-asteroid');
+    if (!sectionEl) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry && !entry.isIntersecting) {
+          setSelectedQuest(null);
+          onModalOpenChange?.(false);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(sectionEl);
+    return () => observer.disconnect();
+  }, [selectedQuest, onModalOpenChange]);
 
   return (
     <div className={styles.stack}>
@@ -88,7 +119,7 @@ function AsteroidBeltContent({ quests }) {
                 <img
                   src={quest.imageUrl}
                   alt={quest.imageAlt}
-                  className={`${styles.questImg} pixelated`}
+                  className={styles.questImg}
                 />
               ) : (
                 <svg
@@ -115,7 +146,7 @@ function AsteroidBeltContent({ quests }) {
             <button
               type="button"
               className={styles.btnPrimary}
-              onClick={() => setSelectedQuest(quest)}
+              onClick={() => handleOpenQuest(quest)}
             >
               Lihat Detail
             </button>
@@ -125,7 +156,7 @@ function AsteroidBeltContent({ quests }) {
 
       <QuestModal
         quest={selectedQuest}
-        onClose={() => setSelectedQuest(null)}
+        onClose={handleCloseQuest}
       />
     </div>
   );
@@ -329,6 +360,7 @@ export function LevelContent({
   portfolioData,
   isLoading,
   loadError,
+  onModalOpenChange,
 }) {
   switch (levelId) {
     case 'stasiun-peluncuran':
@@ -342,7 +374,12 @@ export function LevelContent({
     case 'planet-asal':
       return <HomePlanetContent about={portfolioData.about} />;
     case 'sabuk-asteroid':
-      return <AsteroidBeltContent quests={portfolioData.quests} />;
+      return (
+        <AsteroidBeltContent
+          quests={portfolioData.quests}
+          onModalOpenChange={onModalOpenChange}
+        />
+      );
     case 'stasiun-luar-angkasa':
       return <SpaceStationContent services={portfolioData.services} />;
     case 'kantin-galaksi':

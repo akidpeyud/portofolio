@@ -58,6 +58,7 @@ export function AkidSprite({ isWalking: isFlying, facing }) {
           style={{
             backgroundImage: `url(${akidSprite})`,
             backgroundPosition: `${currentFrame * 20}% 0%`,
+            transform: currentFrame < 2 ? 'translateX(-16.5%)' : 'none',
           }}
           aria-hidden="true"
         />

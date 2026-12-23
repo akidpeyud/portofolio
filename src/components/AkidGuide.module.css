@@ -8,6 +8,16 @@
   pointer-events: none;
 }
 
+.dockRight {
+  z-index: 45;
+}
+
+.dockRight .inner {
+  margin-left: auto;
+  margin-right: 0;
+  max-width: 310px;
+}
+
 .inner {
   max-width: 680px;
   margin: 0 auto;
@@ -43,6 +53,11 @@
 }
 
 .tapHint {
+  padding: 0.15rem 0.35rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   color: var(--color-akid-light);
 }
@@ -91,6 +106,10 @@
 @media (min-width: 768px) {
   .dock {
     padding: 0.75rem 1.5rem 1rem;
+  }
+
+  .dockRight .inner {
+    max-width: 380px;
   }
 
   .inner {
