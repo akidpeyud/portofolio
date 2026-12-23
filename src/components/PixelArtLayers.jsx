@@ -33,6 +33,14 @@ const PLANET_VARIANTS = {
     flip: true,
     hue: '165deg',
   },
+  'galeri-magang': {
+    src: planet2Webp,
+    widthMobile: '175px',
+    widthDesktop: '260px',
+    position: { right: '-3%', top: '8%' },
+    flip: false,
+    hue: '215deg',
+  },
   'stasiun-luar-angkasa': {
     src: planet2Webp,
     widthMobile: '200px',
@@ -72,6 +80,10 @@ const FOREGROUND_OBJECTS = {
     { src: asteroid1Png, wMobile: '42px', wDesktop: '58px', pos: { left: '2%', bottom: '20%' } },
     { src: asteroid2Png, wMobile: '36px', wDesktop: '54px', pos: { right: '3%', bottom: '14%' } },
     { src: asteroid3Png, wMobile: '32px', wDesktop: '46px', pos: { right: '10%', bottom: '34%' }, desktopOnly: true },
+  ],
+  'galeri-magang': [
+    { src: asteroid3Png, wMobile: '36px', wDesktop: '52px', pos: { left: '3%', bottom: '18%' } },
+    { src: satelitPng, wMobile: '42px', wDesktop: '60px', pos: { right: '3%', bottom: '20%' }, desktopOnly: true },
   ],
   'stasiun-luar-angkasa': [
     { src: satelitPng, wMobile: '46px', wDesktop: '68px', pos: { left: '3%', bottom: '18%' } },

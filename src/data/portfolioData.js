@@ -1,4 +1,14 @@
 import simerahKojaImg from "../assets/projects/simerahkoja.webp";
+import solo01Img from "../assets/magang/solo-01.webp";
+import solo02Img from "../assets/magang/solo-02.webp";
+import solo03Img from "../assets/magang/solo-03.webp";
+import solo04Img from "../assets/magang/solo-04.webp";
+import solo05Img from "../assets/magang/solo-05.webp";
+import solo06Img from "../assets/magang/solo-06.webp";
+import grup01Img from "../assets/magang/grup-01.webp";
+import grup02Img from "../assets/magang/grup-02.webp";
+import grup03Img from "../assets/magang/grup-03.webp";
+import grup04Img from "../assets/magang/grup-04.webp";
 
 export const HERO_DATA = {
   name: "Andika Dwi Putra",
@@ -89,3 +99,107 @@ export const CONTACT_DATA = {
     { label: "Instagram", url: "https://instagram.com/dikaading" },
   ],
 };
+
+// Data Galeri "Foto Bergantung di Planet" (8 foto)
+export const GALLERY_DATA = [
+  { src: "/foto/foto-01.jpeg", alt: "Dokumentasi kegiatan 1" },
+  { src: "/foto/foto-02.jpeg", alt: "Dokumentasi kegiatan 2" },
+  { src: "/foto/foto-03.jpeg", alt: "Dokumentasi kegiatan 3" },
+  { src: "/foto/foto-04.jpeg", alt: "Dokumentasi kegiatan 4" },
+  { src: "/foto/foto-05.jpeg", alt: "Dokumentasi kegiatan 5" },
+  { src: "/foto/foto-06.jpeg", alt: "Dokumentasi kegiatan 6" },
+  { src: "/foto/foto-07.jpeg", alt: "Dokumentasi kegiatan 7" },
+  { src: "/foto/foto-08.jpeg", alt: "Dokumentasi kegiatan 8" },
+];
+
+// Data Sertifikasi (rak arsip antariksa).
+// Kosongkan array ini ([]) untuk menyembunyikan section & menu Sertifikasi.
+// Letakkan file gambar/PDF di public/sertifikat/. Untuk PDF, script prebuild otomatis membuat preview JPG lebar 1200px.
+export const CERTIFICATES_DATA = [
+  {
+    id: "sertif-01",
+    title: "[Judul Sertifikat 1]",
+    issuer: "[Nama Penerbit 1]",
+    year: "2026",
+    image: "/sertifikat/sertif-01.jpg",
+    file: "/sertifikat/sertif-01.pdf",
+    url: "",
+  },
+  {
+    id: "sertif-02",
+    title: "[Judul Sertifikat 2]",
+    issuer: "[Nama Penerbit 2]",
+    year: "2026",
+    image: "/sertifikat/sertif-02.jpg",
+    file: "",
+    url: "",
+  },
+  {
+    id: "sertif-03",
+    title: "[Judul Sertifikat 3]",
+    issuer: "[Nama Penerbit 3]",
+    year: "2025",
+    image: "/sertifikat/sertif-03.jpg",
+    file: "/sertifikat/sertif-03.pdf",
+    url: "",
+  },
+  {
+    id: "sertif-04",
+    title: "[Judul Sertifikat 4]",
+    issuer: "[Nama Penerbit 4]",
+    year: "2025",
+    image: "/sertifikat/sertif-04.jpg",
+    file: "",
+    url: "https://example.com/sertifikat-4",
+  },
+  {
+    id: "sertif-05",
+    title: "[Judul Sertifikat 5]",
+    issuer: "[Nama Penerbit 5]",
+    year: "2025",
+    image: "/sertifikat/sertif-05.jpg",
+    file: "",
+    url: "",
+  },
+  {
+    id: "sertif-06",
+    title: "[Judul Sertifikat 6]",
+    issuer: "[Nama Penerbit 6]",
+    year: "2024",
+    image: "/sertifikat/sertif-06.jpg",
+    file: "/sertifikat/sertif-06.pdf",
+    url: "",
+  },
+  {
+    id: "sertif-07",
+    title: "[Judul Sertifikat 7]",
+    issuer: "[Nama Penerbit 7]",
+    year: "2024",
+    image: "/sertifikat/sertif-07.jpg",
+    file: "",
+    url: "",
+  },
+  {
+    id: "sertif-08",
+    title: "[Judul Sertifikat 8]",
+    issuer: "[Nama Penerbit 8]",
+    year: "2024",
+    image: "/sertifikat/sertif-08.jpg",
+    file: "",
+    url: "",
+  },
+];
+
+// Foto dokumentasi magang: foto sendiri dulu (1-6), lalu foto grup (7-10)
+export const INTERNSHIP_GALLERY_DATA = [
+  { id: "magang-1", title: "Solo 1", imageUrl: solo01Img, imageAlt: "Dokumentasi magang sendiri 1" },
+  { id: "magang-2", title: "Solo 2", imageUrl: solo02Img, imageAlt: "Dokumentasi magang sendiri 2" },
+  { id: "magang-3", title: "Solo 3", imageUrl: solo03Img, imageAlt: "Dokumentasi magang sendiri 3" },
+  { id: "magang-4", title: "Solo 4", imageUrl: solo04Img, imageAlt: "Dokumentasi magang sendiri 4" },
+  { id: "magang-5", title: "Solo 5", imageUrl: solo05Img, imageAlt: "Dokumentasi magang sendiri 5" },
+  { id: "magang-6", title: "Solo 6", imageUrl: solo06Img, imageAlt: "Dokumentasi magang sendiri 6" },
+  { id: "magang-7", title: "Tim 1", imageUrl: grup01Img, imageAlt: "Dokumentasi magang bersama tim 1" },
+  { id: "magang-8", title: "Tim 2", imageUrl: grup02Img, imageAlt: "Dokumentasi magang bersama tim 2" },
+  { id: "magang-9", title: "Tim 3", imageUrl: grup03Img, imageAlt: "Dokumentasi magang bersama tim 3" },
+  { id: "magang-10", title: "Tim 4", imageUrl: grup04Img, imageAlt: "Dokumentasi magang bersama tim 4" },
+];

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { AkidGuide } from './components/AkidGuide';
 import { IntroScreen } from './components/IntroScreen';
@@ -15,7 +15,26 @@ function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
+  }, []);
+
   const visibleLevels = BASE_LEVELS.filter((level) => {
+    if (
+      level.id === 'galeri-magang' &&
+      data.internshipGallery.length === 0
+    ) {
+      return false;
+    }
+    if (level.id === 'sertifikasi' && data.certificates.length === 0) {
+      return false;
+    }
     if (level.id === 'stasiun-luar-angkasa' && data.services.length === 0) {
       return false;
     }

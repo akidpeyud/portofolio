@@ -1,0 +1,322 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  padding: 1.5rem 0 2.5rem;
+}
+
+/* Komet melintas di latar tiap 12 detik, tidak menghalangi klik */
+.comet {
+  position: absolute;
+  top: 10%;
+  left: -18%;
+  width: 104px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  animation: cometFly 12s linear infinite;
+}
+
+@keyframes cometFly {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-14deg);
+    opacity: 0;
+  }
+  2% {
+    opacity: 0.95;
+  }
+  12% {
+    transform: translate3d(135vw, 32vh, 0) rotate(-14deg);
+    opacity: 0.95;
+  }
+  14%,
+  100% {
+    transform: translate3d(135vw, 32vh, 0) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+/* Grid: 2 kolom di <= 768px, 4 kolom x 2 baris di desktop */
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1rem;
+  align-items: start;
+  justify-items: center;
+  padding: 0.5rem 0.25rem 1rem;
+}
+
+/* Pembungkus orbit tiap planet */
+.orbitSlot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+/* Cincin / jalur orbit pixel di belakang item */
+.orbitRing {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 148px;
+  height: 54px;
+  transform: translateX(-50%) rotate(var(--orbit-tilt, -10deg));
+  border: 2px dashed rgba(131, 215, 234, 0.38);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: 0 0 0 1px rgba(11, 16, 48, 0.45);
+}
+
+.orbitRing::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 18%;
+  width: 5px;
+  height: 5px;
+  background-color: #ffd166;
+  box-shadow: 0 0 6px rgba(255, 209, 102, 0.7);
+}
+
+/* Tombol interaktif satu kesatuan: planet + tali + polaroid bergerak di orbitnya */
+.itemBtn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transform-origin: center center;
+  animation-name: planetOrbit;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transition: scale 0.25s ease;
+}
+
+@keyframes planetOrbit {
+  0% {
+    transform: translate3d(calc(var(--orbit-rx, 10px) * -1), 0px, 0);
+  }
+  25% {
+    transform: translate3d(0px, calc(var(--orbit-ry, 8px) * -1), 0);
+  }
+  50% {
+    transform: translate3d(var(--orbit-rx, 10px), 0px, 0);
+  }
+  75% {
+    transform: translate3d(0px, var(--orbit-ry, 8px), 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--orbit-rx, 10px) * -1), 0px, 0);
+  }
+}
+
+.itemBtn:hover,
+.itemBtn:focus-visible {
+  z-index: 20;
+  scale: 1.15;
+  animation-play-state: paused;
+  outline: none;
+}
+
+.orbitSlot:hover,
+.orbitSlot:focus-within {
+  z-index: 20;
+}
+
+.orbitSlot:hover .orbitRing,
+.orbitSlot:focus-within .orbitRing {
+  border-color: rgba(255, 209, 102, 0.72);
+}
+
+.itemBtn:focus-visible .polaroidWrap {
+  filter: drop-shadow(0 0 8px #ffd166);
+}
+
+/* Planet melayang naik-turun 6px */
+.planetWrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation-name: planetFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes planetFloat {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.planetImg {
+  width: 96px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Tali + polaroid berayun -3 sampai 3 derajat dari titik bawah planet */
+.pendulum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -10px;
+  transform-origin: 50% 0%;
+  animation-name: pendulumSway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  z-index: 1;
+}
+
+@keyframes pendulumSway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.itemBtn:hover .planetWrap,
+.itemBtn:focus-visible .planetWrap,
+.itemBtn:hover .pendulum,
+.itemBtn:focus-visible .pendulum {
+  animation-play-state: paused;
+}
+
+.itemBtn:hover .pendulum,
+.itemBtn:focus-visible .pendulum {
+  transform: rotate(0deg);
+}
+
+/* Tali vertikal CSS #ffd166 (3px) */
+.rope {
+  display: block;
+  width: 3px;
+  background-color: #ffd166;
+  box-shadow: 1px 0 0 #0b1030;
+  flex-shrink: 0;
+}
+
+/* Bingkai polaroid 384x464 */
+.polaroidWrap {
+  position: relative;
+  width: 140px;
+  aspect-ratio: 384 / 464;
+  margin-top: -6px;
+}
+
+/* Foto di belakang bingkai pada koordinat jendela transparan */
+.photoSlot {
+  position: absolute;
+  left: 6.25%;
+  top: 17.24%;
+  width: 87.5%;
+  height: 60.34%;
+  overflow: hidden;
+  background-color: var(--color-night);
+  z-index: 1;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.photoEmpty {
+  width: 100%;
+  height: 100%;
+  background-color: #070b22;
+}
+
+.polaroidFrame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Modal bersih: hanya foto besar di atas latar gelap transparan */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: 1rem;
+  background-color: rgba(5, 8, 24, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.modalImg {
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 769px) {
+  .wrapper {
+    padding: 2rem 0 3.5rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3.5rem 2.25rem;
+    padding: 1rem 1.5rem 1.5rem;
+  }
+
+  .orbitRing {
+    top: 30px;
+    width: 196px;
+    height: 70px;
+  }
+
+  .planetImg {
+    width: 124px;
+  }
+
+  .polaroidWrap {
+    width: clamp(150px, 14vw, 184px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comet {
+    display: none;
+    animation: none;
+  }
+
+  .itemBtn,
+  .planetWrap,
+  .pendulum {
+    animation: none;
+    transition: none;
+  }
+}

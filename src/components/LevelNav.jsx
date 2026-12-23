@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll } from 'motion/react';
+import { scrollToSection } from '../lib/scrollToSection';
 import styles from './LevelNav.module.css';
 
 const ALL_NAV_ITEMS = [
   { levelId: 'planet-asal', label: 'Tentang', href: '#planet-asal' },
   { levelId: 'sabuk-asteroid', label: 'Karya', href: '#sabuk-asteroid' },
+  { levelId: 'galeri-magang', label: 'Magang', href: '#galeri-magang' },
+  { levelId: 'sertifikasi', label: 'Sertifikasi', href: '#sertifikasi' },
   {
     levelId: 'stasiun-luar-angkasa',
     label: 'Layanan',
@@ -72,7 +75,8 @@ export function LevelNav({ levels = [] }) {
   const visibleIds = new Set(levels.map((level) => level.id));
   const navItems = ALL_NAV_ITEMS.filter((item) => visibleIds.has(item.levelId));
 
-  const handleLinkClick = () => {
+  const handleLinkClick = (href, event) => {
+    scrollToSection(href, event);
     setIsOpen(false);
   };
 
@@ -82,7 +86,7 @@ export function LevelNav({ levels = [] }) {
         <a
           href="#stasiun-peluncuran"
           className={styles.brand}
-          onClick={handleLinkClick}
+          onClick={(event) => handleLinkClick('#stasiun-peluncuran', event)}
         >
           <PixelRocketIcon />
           <span>AKID</span>
@@ -113,7 +117,7 @@ export function LevelNav({ levels = [] }) {
                   href={item.href}
                   className={`${styles.link} ${isActive ? styles.linkActive : ''}`}
                   aria-current={isActive ? 'location' : undefined}
-                  onClick={handleLinkClick}
+                  onClick={(event) => handleLinkClick(item.href, event)}
                 >
                   {item.label}
                 </a>

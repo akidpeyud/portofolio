@@ -1,4 +1,10 @@
-import { SERVICES_DATA, TESTIMONIALS_DATA } from './portfolioData';
+import {
+  CERTIFICATES_DATA,
+  GALLERY_DATA,
+  INTERNSHIP_GALLERY_DATA,
+  SERVICES_DATA,
+  TESTIMONIALS_DATA,
+} from './portfolioData';
 
 const ALL_LEVELS = [
   {
@@ -33,8 +39,28 @@ const ALL_LEVELS = [
     ],
   },
   {
-    id: 'stasiun-luar-angkasa',
+    id: 'galeri-magang',
     number: '04',
+    name: 'Galeri Magang',
+    timeOfDay: 'Pos Observasi',
+    subtitle: 'Dokumentasi Magang',
+    dialogs: [
+      'Ini dia Pos Observasi! Geser untuk melihat foto-foto kegiatan selama magang.',
+    ],
+  },
+  {
+    id: 'sertifikasi',
+    number: '05',
+    name: 'Sertifikasi',
+    timeOfDay: 'Rak Arsip',
+    subtitle: 'Arsip Sertifikat',
+    dialogs: [
+      'Ini rak arsip stasiun! Arahkan kursor atau ketuk map untuk melihat sertifikat.',
+    ],
+  },
+  {
+    id: 'stasiun-luar-angkasa',
+    number: '05',
     name: 'Stasiun Luar Angkasa',
     timeOfDay: 'Orbit Tinggi',
     subtitle: 'Dek Misi & Layanan',
@@ -44,7 +70,7 @@ const ALL_LEVELS = [
   },
   {
     id: 'kantin-galaksi',
-    number: '05',
+    number: '06',
     name: 'Kantin Galaksi',
     timeOfDay: 'Nebula Dalam',
     subtitle: 'Transmisi Kru & Testimoni',
@@ -54,7 +80,7 @@ const ALL_LEVELS = [
   },
   {
     id: 'satelit-komunikasi',
-    number: '06',
+    number: '07',
     name: 'Satelit Komunikasi',
     timeOfDay: 'Luar Angkasa',
     subtitle: 'Kontak & Transmisi Pesan',
@@ -65,6 +91,16 @@ const ALL_LEVELS = [
 ];
 
 export const LEVELS = ALL_LEVELS.filter((level) => {
+  if (
+    level.id === 'galeri-magang' &&
+    GALLERY_DATA.length === 0 &&
+    INTERNSHIP_GALLERY_DATA.length === 0
+  ) {
+    return false;
+  }
+  if (level.id === 'sertifikasi' && CERTIFICATES_DATA.length === 0) {
+    return false;
+  }
   if (level.id === 'stasiun-luar-angkasa' && SERVICES_DATA.length === 0) {
     return false;
   }

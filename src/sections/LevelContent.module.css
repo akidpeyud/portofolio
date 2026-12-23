@@ -163,6 +163,127 @@
   color: var(--color-text);
 }
 
+/* Galeri Magang - Horizontal Slider */
+.sliderWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sliderViewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.sliderTrack {
+  display: flex;
+  width: 100%;
+  transition: transform 320ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliderTrack {
+    transition: none;
+  }
+}
+
+.sliderCard {
+  flex: 0 0 100%;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.5rem;
+  background-color: rgba(48, 75, 142, 0.35);
+  border: 3px solid var(--color-akid-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sliderFrame {
+  width: 100%;
+  height: 220px;
+  border: 2px solid var(--color-night);
+  background-color: var(--color-night);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sliderImg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.sliderPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.placeholderIcon {
+  width: 56px;
+  height: 56px;
+}
+
+.placeholderLabel {
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  color: var(--color-akid-light);
+}
+
+.sliderCaption {
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  color: var(--color-accent);
+  text-align: center;
+  padding: 0.15rem 0.25rem;
+}
+
+.sliderControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.sliderBtn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent);
+  color: var(--color-night);
+  border: 2px solid var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.sliderBtn:hover:not(:disabled),
+.sliderBtn:focus-visible:not(:disabled) {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.sliderBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sliderCounter {
+  font-family: var(--font-heading);
+  font-size: 0.625rem;
+  color: var(--color-text);
+}
+
 /* Stasiun Luar Angkasa */
 .missionBoard {
   display: flex;
@@ -326,5 +447,13 @@
 
   .questGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sliderFrame {
+    height: 360px;
+  }
+
+  .sliderCaption {
+    font-size: 0.625rem;
   }
 }

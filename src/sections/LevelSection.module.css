@@ -5,8 +5,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: clip;
   border-bottom: 4px solid var(--color-night);
+}
+
+.contentOpen {
+  max-width: 1080px;
+}
+
+.openStage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.openHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  background-color: rgba(11, 16, 48, 0.94);
+  border: 4px solid var(--color-akid-light);
+  box-shadow: 0 6px 0 var(--color-akid-dark);
 }
 
 .parallaxSky {
@@ -38,6 +62,20 @@
   z-index: 4;
   width: 100%;
   max-width: 560px;
+}
+
+.contentWide {
+  max-width: 960px;
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem 0 11.5rem;
+}
+
+.contentWide > .card {
+  width: 100%;
 }
 
 .card {
@@ -116,5 +154,9 @@
 @media (min-width: 1200px) {
   .content {
     max-width: 720px;
+  }
+
+  .contentOpen {
+    max-width: 1120px;
   }
 }

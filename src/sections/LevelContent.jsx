@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
+import { CertificatesShelf } from '../components/CertificatesShelf';
+import { JemuranGallery } from '../components/JemuranGallery';
 import { QuestModal } from '../components/QuestModal';
+import { scrollToSection } from '../lib/scrollToSection';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import styles from './LevelContent.module.css';
 
@@ -22,10 +25,18 @@ function LaunchpadContent({ hero, isLoading, loadError }) {
       <p className={styles.heroRole}>{hero.role}</p>
       <p className={styles.heroTagline}>{hero.tagline}</p>
       <div className={styles.ctaRow}>
-        <a href={hero.primaryCta.href} className={styles.btnPrimary}>
+        <a
+          href={hero.primaryCta.href}
+          className={styles.btnPrimary}
+          onClick={(event) => scrollToSection(hero.primaryCta.href, event)}
+        >
           {hero.primaryCta.label}
         </a>
-        <a href={hero.secondaryCta.href} className={styles.btnSecondary}>
+        <a
+          href={hero.secondaryCta.href}
+          className={styles.btnSecondary}
+          onClick={(event) => scrollToSection(hero.secondaryCta.href, event)}
+        >
           {hero.secondaryCta.label}
         </a>
       </div>
@@ -67,6 +78,7 @@ function HomePlanetContent({ about }) {
           target={about.cvUrl.startsWith('http') ? '_blank' : undefined}
           rel={about.cvUrl.startsWith('http') ? 'noreferrer' : undefined}
           className={styles.btnPrimary}
+          onClick={(event) => scrollToSection(about.cvUrl, event)}
         >
           {about.cvLabel}
         </a>
@@ -377,6 +389,20 @@ export function LevelContent({
       return (
         <AsteroidBeltContent
           quests={portfolioData.quests}
+          onModalOpenChange={onModalOpenChange}
+        />
+      );
+    case 'galeri-magang':
+      return (
+        <JemuranGallery
+          items={portfolioData.internshipGallery}
+          onModalOpenChange={onModalOpenChange}
+        />
+      );
+    case 'sertifikasi':
+      return (
+        <CertificatesShelf
+          items={portfolioData.certificates}
           onModalOpenChange={onModalOpenChange}
         />
       );

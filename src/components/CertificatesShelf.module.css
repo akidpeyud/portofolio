@@ -1,0 +1,253 @@
+.cabinet {
+  width: 100%;
+  max-width: 780px;
+  padding: 1rem 0.75rem 1.25rem;
+  background-color: #0b1030;
+  border: 4px solid #83d7ea;
+  box-shadow: 0 0 0 4px #304b8e, 0 8px 0 #070b22;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.shelfUnit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Area berdiri dokumen rapat */
+.spineRow {
+  min-height: 156px;
+  padding: 1.25rem 0.5rem 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  background-color: #070b22;
+  border-left: 4px solid #304b8e;
+  border-right: 4px solid #304b8e;
+  border-top: 4px solid #304b8e;
+  overflow: hidden;
+}
+
+/* Papan rak pixel */
+.plank {
+  height: 16px;
+  width: 100%;
+  background-color: #304b8e;
+  border-top: 4px solid #83d7ea;
+  border-bottom: 4px solid #070b22;
+  box-shadow: inset 0 -4px 0 #4688bd;
+  position: relative;
+}
+
+.plank::before,
+.plank::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 6px;
+  height: 6px;
+  background-color: #ffd166;
+}
+
+.plank::before {
+  left: 8px;
+}
+
+.plank::after {
+  right: 8px;
+}
+
+/* Map / punggung dokumen arsip */
+.spine {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--spine-w, 46px);
+  height: var(--spine-h, 128px);
+  padding: 0;
+  background-color: var(--spine-color, #4688bd);
+  border: 3px solid #0b1030;
+  border-bottom: none;
+  box-shadow:
+    inset 4px 0 0 rgba(255, 255, 255, 0.18),
+    inset -4px 0 0 rgba(11, 16, 48, 0.35);
+  cursor: pointer;
+  transform-origin: bottom center;
+  transform: rotate(var(--spine-tilt, 0deg));
+  transition: transform 0.2s ease, border-color 0.15s ease;
+}
+
+/* Garis jilid pixel di bagian atas & bawah map */
+.spine::before,
+.spine::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  background-color: var(--spine-stripe, #ffd166);
+  pointer-events: none;
+}
+
+.spine::before {
+  top: 12px;
+  height: 6px;
+}
+
+.spine::after {
+  bottom: 18px;
+  height: 14px;
+  background-color: #0b1030;
+  border: 2px solid var(--spine-stripe, #83d7ea);
+}
+
+.spine:hover,
+.spine:focus-visible,
+.spineActive {
+  z-index: 5;
+  transform: translateY(-14px) rotate(0deg);
+  border-color: #ffd166;
+  outline: none;
+}
+
+/* Kartu preview melayang (pointer-events: none agar kursor tidak berkedip) */
+.previewCard {
+  position: fixed;
+  z-index: 45;
+  width: min(320px, calc(100vw - 24px));
+  padding: 0.65rem;
+  background-color: #0b1030;
+  border: 4px solid #ffd166;
+  box-shadow: 0 6px 0 #304b8e;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.previewMedia {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #070b22;
+  border: 2px solid #4688bd;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.previewFallback {
+  padding: 0.75rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 0.625rem;
+  line-height: 1.5;
+  color: #83d7ea;
+}
+
+.previewMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.previewTitle {
+  font-family: var(--font-heading);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  color: #ffd166;
+}
+
+.previewSub {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: #f4faff;
+}
+
+/* Modal bersih: hanya gambar sertifikat di atas latar gelap */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: 1rem;
+  background-color: rgba(5, 8, 24, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.modalImg {
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.modalFallback {
+  padding: 1.5rem 2rem;
+  color: #f4faff;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.openLinkIcon {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 52;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0b1030;
+  border: 3px solid #ffd166;
+  color: #ffd166;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.openLinkIcon:hover,
+.openLinkIcon:focus-visible {
+  background-color: #ffd166;
+  color: #0b1030;
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .cabinet {
+    padding: 1.5rem 1.5rem 1.75rem;
+    gap: 2rem;
+  }
+
+  .spineRow {
+    min-height: 204px;
+    padding: 1.5rem 1.25rem 0;
+    gap: 10px;
+  }
+
+  .spine {
+    width: var(--spine-w-desktop, 62px);
+    height: var(--spine-h-desktop, 168px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spine {
+    transition: none;
+  }
+}

@@ -24,8 +24,6 @@ export function LevelSection({
     offset: ['start end', 'end start'],
   });
 
-  // Layer 1 (bg-stars) ada di SkyBackdrop dengan kecepatan paling lambat.
-  // Layer 3 (planet) & Layer 4 (asteroid/satelit depan) bergerak pelan tanpa menutupi konten.
   const planetRange = shouldReduceMotion ? 0 : isDesktop ? 44 : 18;
   const frontRange = shouldReduceMotion ? 0 : isDesktop ? 34 : 14;
 
@@ -40,6 +38,10 @@ export function LevelSection({
     [-frontRange, frontRange]
   );
 
+  const isGallery = level.id === 'galeri-magang';
+  const isCertificates = level.id === 'sertifikasi';
+  const isOpenLayout = isGallery || isCertificates;
+
   return (
     <section
       id={level.id}
@@ -47,43 +49,65 @@ export function LevelSection({
       className={styles.section}
       aria-labelledby={`${level.id}-title`}
     >
-      {/* Layer 3 Parallax: Planet besar tiap level */}
-      <motion.div className={styles.parallaxMid} style={{ y: planetY }}>
-        <MidgroundLayerArt levelId={level.id} isDesktop={isDesktop} />
-      </motion.div>
+      {/* Untuk galeri planet & rak sertifikasi, latar tengah dikosongkan agar lebih fokus */}
+      {!isOpenLayout && (
+        <motion.div className={styles.parallaxMid} style={{ y: planetY }}>
+          <MidgroundLayerArt levelId={level.id} isDesktop={isDesktop} />
+        </motion.div>
+      )}
 
-      {/* Layer 4 Parallax: Asteroid & satelit di depan (paling cepat) */}
+      {/* Layer 4 Parallax: Asteroid & satelit di depan */}
       <motion.div className={styles.parallaxFront} style={{ y: frontY }}>
         <ForegroundLayerArt levelId={level.id} isDesktop={isDesktop} />
       </motion.div>
 
-      <div className={styles.content}>
-        <motion.article
-          className={styles.card}
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.35 }}
-        >
-          <div className={styles.metaRow}>
-            <span className={styles.levelBadge}>LEVEL {level.number}</span>
-            <span className={styles.timeBadge}>{level.timeOfDay}</span>
+      <div
+        className={`${styles.content} ${isOpenLayout ? styles.contentOpen : ''}`}
+      >
+        {isOpenLayout ? (
+          <div className={styles.openStage}>
+            <div className={styles.openHeader}>
+              <h2 id={`${level.id}-title`} className={styles.title}>
+                {level.name}
+              </h2>
+            </div>
+
+            <LevelContent
+              levelId={level.id}
+              portfolioData={portfolioData}
+              isLoading={isLoading}
+              loadError={loadError}
+              onModalOpenChange={onModalOpenChange}
+            />
           </div>
+        ) : (
+          <motion.article
+            className={styles.card}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35 }}
+          >
+            <div className={styles.metaRow}>
+              <span className={styles.levelBadge}>LEVEL {level.number}</span>
+              <span className={styles.timeBadge}>{level.timeOfDay}</span>
+            </div>
 
-          <h2 id={`${level.id}-title`} className={styles.title}>
-            {level.name}
-          </h2>
+            <h2 id={`${level.id}-title`} className={styles.title}>
+              {level.name}
+            </h2>
 
-          <p className={styles.subtitle}>{level.subtitle}</p>
+            <p className={styles.subtitle}>{level.subtitle}</p>
 
-          <LevelContent
-            levelId={level.id}
-            portfolioData={portfolioData}
-            isLoading={isLoading}
-            loadError={loadError}
-            onModalOpenChange={onModalOpenChange}
-          />
-        </motion.article>
+            <LevelContent
+              levelId={level.id}
+              portfolioData={portfolioData}
+              isLoading={isLoading}
+              loadError={loadError}
+              onModalOpenChange={onModalOpenChange}
+            />
+          </motion.article>
+        )}
       </div>
     </section>
   );
