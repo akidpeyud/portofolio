@@ -1,0 +1,116 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  padding: 1rem;
+  background-color: rgba(11, 16, 48, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 1.25rem;
+  background-color: var(--color-night);
+  border: 4px solid var(--color-accent);
+  box-shadow: 0 8px 0 var(--color-akid-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: 0.95rem;
+  color: var(--color-accent);
+}
+
+.closeBtn {
+  padding: 0.35rem 0.6rem;
+  background-color: var(--color-akid-dark);
+  color: var(--color-text);
+  border: 2px solid var(--color-akid-light);
+  font-family: var(--font-heading);
+  font-size: 0.625rem;
+  cursor: pointer;
+}
+
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  background-color: var(--color-accent);
+  color: var(--color-night);
+  outline: none;
+}
+
+.preview {
+  width: 100%;
+  height: 120px;
+  background-color: var(--color-akid-dark);
+  border: 3px solid var(--color-akid-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.detailItem {
+  padding: 0.6rem 0.75rem;
+  background-color: rgba(48, 75, 142, 0.45);
+  border: 2px solid var(--color-akid-main);
+}
+
+.detailLabel {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  color: var(--color-akid-light);
+}
+
+.detailText {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.linkBtn {
+  padding: 0.55rem 0.85rem;
+  background-color: var(--color-accent);
+  color: var(--color-night);
+  border: 2px solid var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  text-decoration: none;
+}
+
+.linkSecondary {
+  background-color: var(--color-akid-dark);
+  color: var(--color-text);
+  border-color: var(--color-akid-light);
+}

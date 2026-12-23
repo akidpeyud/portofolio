@@ -1,0 +1,107 @@
+.dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  padding: 0.5rem 0.75rem 0.65rem;
+  pointer-events: none;
+}
+
+.inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  pointer-events: auto;
+}
+
+.dialogBox {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  background-color: rgba(11, 16, 48, 0.96);
+  border: 3px solid var(--color-akid-light);
+  box-shadow: 0 4px 0 var(--color-akid-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.speaker {
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  color: var(--color-accent);
+}
+
+.tapHint {
+  font-size: 0.75rem;
+  color: var(--color-akid-light);
+}
+
+.textArea {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.45;
+  min-height: 2.6em;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nextButton {
+  padding: 0.35rem 0.7rem;
+  background-color: var(--color-accent);
+  color: var(--color-night);
+  border: 2px solid var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.nextButton:hover,
+.nextButton:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .dock {
+    padding: 0.75rem 1.5rem 1rem;
+  }
+
+  .inner {
+    gap: 0.85rem;
+  }
+
+  .dialogBox {
+    padding: 0.85rem 1rem;
+  }
+
+  .textArea {
+    font-size: 1.0625rem;
+  }
+
+  .nextButton {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.625rem;
+  }
+}

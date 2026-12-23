@@ -1,0 +1,315 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Stasiun Peluncuran */
+.heroName {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--color-accent);
+}
+
+.heroRole {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-akid-light);
+}
+
+.heroTagline {
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  text-decoration: none;
+  border: 2px solid var(--color-text);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.btnPrimary {
+  background-color: var(--color-accent);
+  color: var(--color-night);
+}
+
+.btnSecondary {
+  background-color: var(--color-akid-dark);
+  color: var(--color-text);
+  border-color: var(--color-akid-light);
+}
+
+.btnPrimary:hover,
+.btnSecondary:hover {
+  transform: translateY(-2px);
+}
+
+/* Planet Asal */
+.infoBlock {
+  padding: 0.65rem 0.75rem;
+  background-color: rgba(48, 75, 142, 0.45);
+  border: 2px solid var(--color-akid-main);
+}
+
+.blockLabel {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  color: var(--color-akid-light);
+}
+
+.blockText {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.inventoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.inventorySlot {
+  padding: 0.5rem 0.6rem;
+  background-color: var(--color-night);
+  border: 2px solid var(--color-akid-main);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.slotName {
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  color: var(--color-accent);
+}
+
+.slotCategory {
+  font-size: 0.85rem;
+  color: var(--color-akid-light);
+}
+
+/* Sabuk Asteroid */
+.questGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.questCard {
+  padding: 0.75rem;
+  background-color: rgba(48, 75, 142, 0.45);
+  border: 2px solid var(--color-akid-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.questThumb {
+  width: 100%;
+  height: 54px;
+  border: 2px solid var(--color-night);
+  background-color: var(--color-night);
+  overflow: hidden;
+}
+
+.questSvg,
+.questImg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.questTitle {
+  font-family: var(--font-heading);
+  font-size: 0.625rem;
+  color: var(--color-accent);
+}
+
+.questSummary {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+/* Stasiun Luar Angkasa */
+.missionBoard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.missionNote {
+  padding: 0.75rem;
+  background-color: rgba(48, 75, 142, 0.55);
+  border: 2px solid var(--color-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.missionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.missionTitle {
+  font-family: var(--font-heading);
+  font-size: 0.625rem;
+  color: var(--color-accent);
+}
+
+.missionTag {
+  padding: 0.2rem 0.45rem;
+  background-color: var(--color-akid-light);
+  color: var(--color-night);
+  font-family: var(--font-heading);
+  font-size: 0.5rem;
+}
+
+/* Kantin Galaksi */
+.npcList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.npcDialog {
+  padding: 0.75rem;
+  background-color: rgba(48, 75, 142, 0.5);
+  border: 2px solid var(--color-akid-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.npcHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.npcName {
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  color: var(--color-accent);
+}
+
+.npcRole {
+  font-size: 0.85rem;
+  color: var(--color-akid-light);
+}
+
+.npcQuote {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* Satelit Komunikasi */
+.emailLine {
+  font-size: 0.95rem;
+  color: var(--color-akid-light);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  color: var(--color-text);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  background-color: var(--color-night);
+  color: var(--color-text);
+  border: 2px solid var(--color-akid-main);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.formNotice {
+  padding: 0.55rem 0.7rem;
+  background-color: var(--color-akid-dark);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+.statusInfo {
+  padding: 0.5rem 0.7rem;
+  background-color: var(--color-akid-dark);
+  border: 2px solid var(--color-akid-light);
+  color: var(--color-akid-light);
+  font-size: 0.9rem;
+}
+
+.statusError {
+  padding: 0.5rem 0.7rem;
+  background-color: var(--color-night);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+.fieldError {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+}
+
+.socialRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .inventoryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .questGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
