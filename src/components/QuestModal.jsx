@@ -91,24 +91,30 @@ export function QuestModal({ quest, onClose }) {
           </div>
         </div>
 
-        <div className={styles.links}>
-          <a
-            href={quest.demoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className={styles.linkBtn}
-          >
-            Demo
-          </a>
-          <a
-            href={quest.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className={`${styles.linkBtn} ${styles.linkSecondary}`}
-          >
-            GitHub
-          </a>
-        </div>
+        {(quest.demoUrl || quest.githubUrl) && (
+          <div className={styles.links}>
+            {quest.demoUrl && (
+              <a
+                href={quest.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.linkBtn}
+              >
+                Demo
+              </a>
+            )}
+            {quest.githubUrl && (
+              <a
+                href={quest.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={`${styles.linkBtn} ${styles.linkSecondary}`}
+              >
+                GitHub
+              </a>
+            )}
+          </div>
+        )}
       </motion.div>
     </div>
   );

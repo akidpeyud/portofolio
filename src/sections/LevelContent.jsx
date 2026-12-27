@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
-import { CertificatesShelf } from '../components/CertificatesShelf';
-import { JemuranGallery } from '../components/JemuranGallery';
-import { QuestModal } from '../components/QuestModal';
-import { scrollToSection } from '../lib/scrollToSection';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
-import styles from './LevelContent.module.css';
+import { useEffect, useState } from "react";
+import { CertificatesShelf } from "../components/CertificatesShelf";
+import { JemuranGallery } from "../components/JemuranGallery";
+import { QuestModal } from "../components/QuestModal";
+import { scrollToSection } from "../lib/scrollToSection";
+import { isSupabaseConfigured, supabase } from "../lib/supabase";
+import styles from "./LevelContent.module.css";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -74,11 +74,9 @@ function HomePlanetContent({ about }) {
 
       <div className={styles.ctaRow}>
         <a
-          href={about.cvUrl}
-          target={about.cvUrl.startsWith('http') ? '_blank' : undefined}
-          rel={about.cvUrl.startsWith('http') ? 'noreferrer' : undefined}
+          href="/cv-andika.pdf"
+          download="cv-andika.pdf"
           className={styles.btnPrimary}
-          onClick={(event) => scrollToSection(about.cvUrl, event)}
         >
           {about.cvLabel}
         </a>
@@ -103,7 +101,7 @@ function AsteroidBeltContent({ quests, onModalOpenChange }) {
   useEffect(() => {
     if (!selectedQuest) return undefined;
 
-    const sectionEl = document.getElementById('sabuk-asteroid');
+    const sectionEl = document.getElementById("sabuk-asteroid");
     if (!sectionEl) return undefined;
 
     const observer = new IntersectionObserver(
@@ -114,7 +112,7 @@ function AsteroidBeltContent({ quests, onModalOpenChange }) {
           onModalOpenChange?.(false);
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.05 },
     );
 
     observer.observe(sectionEl);
@@ -155,21 +153,29 @@ function AsteroidBeltContent({ quests, onModalOpenChange }) {
             </div>
             <h3 className={styles.questTitle}>{quest.title}</h3>
             <p className={styles.questSummary}>{quest.summary}</p>
-            <button
-              type="button"
-              className={styles.btnPrimary}
-              onClick={() => handleOpenQuest(quest)}
-            >
-              Lihat Detail
-            </button>
+            {quest.externalUrl ? (
+              <a
+                href={quest.externalUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.btnPrimary}
+              >
+                {quest.externalLabel || "Buka Link"}
+              </a>
+            ) : (
+              <button
+                type="button"
+                className={styles.btnPrimary}
+                onClick={() => handleOpenQuest(quest)}
+              >
+                Lihat Detail
+              </button>
+            )}
           </article>
         ))}
       </div>
 
-      <QuestModal
-        quest={selectedQuest}
-        onClose={handleCloseQuest}
-      />
+      <QuestModal quest={selectedQuest} onClose={handleCloseQuest} />
     </div>
   );
 }
@@ -213,20 +219,20 @@ function validateContactForm(formData) {
   const trimmedMessage = formData.pesan.trim();
 
   if (trimmedName.length < 2) {
-    errors.nama = 'Nama minimal 2 karakter.';
+    errors.nama = "Nama minimal 2 karakter.";
   }
   if (!EMAIL_REGEX.test(trimmedEmail)) {
-    errors.email = 'Masukkan alamat email yang valid.';
+    errors.email = "Masukkan alamat email yang valid.";
   }
   if (trimmedMessage.length < 10) {
-    errors.pesan = 'Pesan minimal 10 karakter.';
+    errors.pesan = "Pesan minimal 10 karakter.";
   }
 
   return errors;
 }
 
 function CommSatelliteContent({ contact }) {
-  const [formData, setFormData] = useState({ nama: '', email: '', pesan: '' });
+  const [formData, setFormData] = useState({ nama: "", email: "", pesan: "" });
   const [fieldErrors, setFieldErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -248,7 +254,7 @@ function CommSatelliteContent({ contact }) {
 
     try {
       if (isSupabaseConfigured && supabase) {
-        const { error } = await supabase.from('messages').insert([
+        const { error } = await supabase.from("messages").insert([
           {
             name: formData.nama.trim(),
             email: formData.email.trim(),
@@ -262,10 +268,10 @@ function CommSatelliteContent({ contact }) {
       }
 
       setSubmitted(true);
-      setFormData({ nama: '', email: '', pesan: '' });
+      setFormData({ nama: "", email: "", pesan: "" });
     } catch (err) {
       setSubmitError(
-        err?.message || 'Gagal mengirim pesan. Coba beberapa saat lagi.'
+        err?.message || "Gagal mengirim pesan. Coba beberapa saat lagi.",
       );
     } finally {
       setIsSubmitting(false);
@@ -331,7 +337,7 @@ function CommSatelliteContent({ contact }) {
             className={styles.btnPrimary}
             disabled={isSubmitting}
           >
-            {isSubmitting ? 'Mengirim...' : 'Kirim Pesan'}
+            {isSubmitting ? "Mengirim..." : "Kirim Pesan"}
           </button>
         </div>
       </form>
@@ -345,8 +351,8 @@ function CommSatelliteContent({ contact }) {
       {submitted && (
         <p className={styles.formNotice} role="status">
           {isSupabaseConfigured
-            ? 'Pesan berhasil dikirim ke Supabase! Terima kasih sudah menghubungi.'
-            : 'Validasi berhasil! Isi file .env dengan kunci Supabase agar pesan tersimpan ke database.'}
+            ? "Pesan berhasil dikirim ke Supabase! Terima kasih sudah menghubungi."
+            : "Validasi berhasil! Isi file .env dengan kunci Supabase agar pesan tersimpan ke database."}
         </p>
       )}
 
@@ -375,7 +381,7 @@ export function LevelContent({
   onModalOpenChange,
 }) {
   switch (levelId) {
-    case 'stasiun-peluncuran':
+    case "stasiun-peluncuran":
       return (
         <LaunchpadContent
           hero={portfolioData.hero}
@@ -383,36 +389,36 @@ export function LevelContent({
           loadError={loadError}
         />
       );
-    case 'planet-asal':
+    case "planet-asal":
       return <HomePlanetContent about={portfolioData.about} />;
-    case 'sabuk-asteroid':
+    case "sabuk-asteroid":
       return (
         <AsteroidBeltContent
           quests={portfolioData.quests}
           onModalOpenChange={onModalOpenChange}
         />
       );
-    case 'galeri-magang':
+    case "galeri-magang":
       return (
         <JemuranGallery
           items={portfolioData.internshipGallery}
           onModalOpenChange={onModalOpenChange}
         />
       );
-    case 'sertifikasi':
+    case "sertifikasi":
       return (
         <CertificatesShelf
           items={portfolioData.certificates}
           onModalOpenChange={onModalOpenChange}
         />
       );
-    case 'stasiun-luar-angkasa':
+    case "stasiun-luar-angkasa":
       return <SpaceStationContent services={portfolioData.services} />;
-    case 'kantin-galaksi':
+    case "kantin-galaksi":
       return (
         <GalacticCantinaContent testimonials={portfolioData.testimonials} />
       );
-    case 'satelit-komunikasi':
+    case "mission-control":
       return <CommSatelliteContent contact={portfolioData.contact} />;
     default:
       return null;

@@ -16,12 +16,12 @@ function App() {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (window.location.hash) {
-      window.history.replaceState(
-        null,
-        '',
-        window.location.pathname + window.location.search
-      );
+    if (
+      window.location.pathname === '/satelit-komunikasi' ||
+      window.location.pathname === '/satelit-komunikasi/' ||
+      window.location.hash
+    ) {
+      window.history.replaceState(null, '', '/');
     }
   }, []);
 

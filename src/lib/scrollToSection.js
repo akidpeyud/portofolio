@@ -1,5 +1,5 @@
 /**
- * Scroll halus ke section target tanpa menambahkan #hash ke URL browser.
+ * Scroll halus ke section target tanpa menambahkan #hash atau path ke URL browser.
  */
 export function scrollToSection(href, event) {
   if (!href || !href.startsWith('#')) return;
@@ -15,11 +15,7 @@ export function scrollToSection(href, event) {
     target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   }
 
-  if (window.location.hash) {
-    window.history.replaceState(
-      null,
-      '',
-      window.location.pathname + window.location.search
-    );
+  if (window.location.pathname !== '/' || window.location.hash) {
+    window.history.replaceState(null, '', '/');
   }
 }

@@ -1,4 +1,7 @@
 import simerahKojaImg from "../assets/projects/simerahkoja.webp";
+import siranduImg from "../assets/projects/sirandu.png";
+import sigBadungImg from "../assets/projects/sig-badung.png";
+import githubReposImg from "../assets/projects/github-repos.jpg";
 import solo01Img from "../assets/magang/solo-01.webp";
 import solo02Img from "../assets/magang/solo-02.webp";
 import solo03Img from "../assets/magang/solo-03.webp";
@@ -21,7 +24,7 @@ export const HERO_DATA = {
   },
   secondaryCta: {
     label: "Hubungi aku",
-    href: "#satelit-komunikasi",
+    href: "#mission-control",
   },
 };
 
@@ -64,7 +67,7 @@ export const QUESTS_DATA = [
       "Merancang skema database relasional, lalu membangun modul web responsif dan fitur WebGIS dengan Laravel, PHP, MySQL, dan JavaScript.",
     result:
       "Portal administrasi terpusat dan peta interaktif untuk memantau sarana proteksi kebakaran di Kota Jambi.",
-    demoUrl: "",
+    demoUrl: "https://simerahkojaa.free.nf/",
     githubUrl: "",
   },
   {
@@ -72,15 +75,45 @@ export const QUESTS_DATA = [
     title: "SIRANDU",
     summary:
       "Platform WebGIS full-stack untuk manajemen dan peringatan dini banjir.",
-    imageAlt: "Ilustrasi proyek SIRANDU",
+    imageUrl: siranduImg,
+    imageAlt: "Logo proyek SIRANDU",
     accent: "#FFD166",
     problem:
       "Penanganan banjir membutuhkan informasi spasial dan peringatan dini dalam satu platform.",
-    role: "Full-Stack Developer",
+    role: "Backend Developer",
     process: "Dibangun dengan React.js, Node.js, dan PostgreSQL.",
     result: "Sedang dalam pengembangan.",
     demoUrl: "",
+    githubUrl: "https://github.com/akidpeyud/SIRANDU",
+  },
+  {
+    id: "proyek-3",
+    title: "SIG Badung",
+    summary:
+      "Jelajahi Pesona Keindahan & Destinasi Kabupaten Badung, Bali. Mulai petualangan digitalmu sekarang melalui peta interaktif mutakhir kami.",
+    imageUrl: sigBadungImg,
+    imageAlt: "Tampilan halaman utama SIG Badung (BadungExplore)",
+    accent: "#6EE7B7",
+    problem:
+      "Wisatawan membutuhkan peta interaktif terpadu untuk menemukan berbagai destinasi di Kabupaten Badung, Bali.",
+    role: "WebGIS Developer",
+    process:
+      "Menyusun titik koordinat pantai, hotel, dan kuliner ke dalam antarmuka peta interaktif berbasis web.",
+    result:
+      "Mulai petualangan digitalmu sekarang! Temukan titik koordinat pantai tercantik, hotel termewah, hingga spot kuliner tersembunyi di Badung melalui peta interaktif mutakhir kami.",
+    demoUrl: "https://akidpeyud.github.io/SIG-Badung/",
     githubUrl: "",
+  },
+  {
+    id: "proyek-4",
+    title: "Repositori GitHub",
+    summary:
+      "Jelajahi proyek, eksperimen, dan kode sumber lainnya yang aku kerjakan di GitHub.",
+    imageUrl: githubReposImg,
+    imageAlt: "Ilustrasi repositori GitHub Andika",
+    accent: "#A78BFA",
+    externalUrl: "https://github.com/akidpeyud?tab=repositories",
+    externalLabel: "Buka GitHub",
   },
 ];
 
@@ -112,14 +145,14 @@ export const GALLERY_DATA = [
   { src: "/foto/foto-08.jpeg", alt: "Dokumentasi kegiatan 8" },
 ];
 
-// Data Sertifikasi (rak arsip antariksa).
-// Kosongkan array ini ([]) untuk menyembunyikan section & menu Sertifikasi.
+// Data Sertifikat (rak arsip antariksa).
+// Kosongkan array ini ([]) untuk menyembunyikan section & menu Sertifikat.
 // Letakkan file gambar/PDF di public/sertifikat/. Untuk PDF, script prebuild otomatis membuat preview JPG lebar 1200px.
 export const CERTIFICATES_DATA = [
   {
     id: "sertif-01",
-    title: "[Judul Sertifikat 1]",
-    issuer: "[Nama Penerbit 1]",
+    title: "Piagam Penghargaan Magang – SIMERAH KOJA (Nilai A)",
+    issuer: "Dinas Pemadam Kebakaran dan Penyelamatan Kota Jambi",
     year: "2026",
     image: "/sertifikat/sertif-01.jpg",
     file: "/sertifikat/sertif-01.pdf",
@@ -127,63 +160,63 @@ export const CERTIFICATES_DATA = [
   },
   {
     id: "sertif-02",
-    title: "[Judul Sertifikat 2]",
-    issuer: "[Nama Penerbit 2]",
+    title: "Kuliah Umum: Penulisan Ilmiah dan Web Scraping",
+    issuer: "FILKOM Universitas Nurdin Hamzah",
     year: "2026",
     image: "/sertifikat/sertif-02.jpg",
-    file: "",
+    file: "/sertifikat/sertif-02.pdf",
     url: "",
   },
   {
     id: "sertif-03",
-    title: "[Judul Sertifikat 3]",
-    issuer: "[Nama Penerbit 3]",
-    year: "2025",
+    title: "Panitia Seminar Cybersecurity untuk Generasi Muda",
+    issuer: "HIMATEKNO & UKM STACKHUB UNH",
+    year: "2026",
     image: "/sertifikat/sertif-03.jpg",
-    file: "/sertifikat/sertif-03.pdf",
+    file: "",
     url: "",
   },
   {
     id: "sertif-04",
-    title: "[Judul Sertifikat 4]",
-    issuer: "[Nama Penerbit 4]",
+    title: "Peserta Seminar Hasil MBKM",
+    issuer: "Prodi Teknik Informatika, FILKOM UNH",
     year: "2025",
     image: "/sertifikat/sertif-04.jpg",
     file: "",
-    url: "https://example.com/sertifikat-4",
+    url: "",
   },
   {
     id: "sertif-05",
-    title: "[Judul Sertifikat 5]",
-    issuer: "[Nama Penerbit 5]",
-    year: "2025",
+    title: "Panitia INCampFormatic 24 (Internet of Things)",
+    issuer: "HIMATIKA Universitas Nurdin Hamzah",
+    year: "2024",
     image: "/sertifikat/sertif-05.jpg",
     file: "",
     url: "",
   },
   {
     id: "sertif-06",
-    title: "[Judul Sertifikat 6]",
-    issuer: "[Nama Penerbit 6]",
-    year: "2024",
+    title: "Peserta INCampFormatic 23 (AI & Cyber Security)",
+    issuer: "Teknik Informatika Universitas Nurdin Hamzah",
+    year: "2023",
     image: "/sertifikat/sertif-06.jpg",
-    file: "/sertifikat/sertif-06.pdf",
-    url: "",
-  },
-  {
-    id: "sertif-07",
-    title: "[Judul Sertifikat 7]",
-    issuer: "[Nama Penerbit 7]",
-    year: "2024",
-    image: "/sertifikat/sertif-07.jpg",
     file: "",
     url: "",
   },
   {
+    id: "sertif-07",
+    title: "Sosialisasi dan Edukasi Paten bagi Perguruan Tinggi",
+    issuer: "Kantor Wilayah Kementerian Hukum Jambi",
+    year: "2026",
+    image: "/sertifikat/sertif-07.jpg",
+    file: "/sertifikat/sertif-07.pdf",
+    url: "",
+  },
+  {
     id: "sertif-08",
-    title: "[Judul Sertifikat 8]",
-    issuer: "[Nama Penerbit 8]",
-    year: "2024",
+    title: "Webinar Nasional: Beyond IT – Exploring Technology Across Professions",
+    issuer: "Himpunan Mahasiswa Sistem Informasi UNH",
+    year: "2026",
     image: "/sertifikat/sertif-08.jpg",
     file: "",
     url: "",

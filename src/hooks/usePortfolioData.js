@@ -114,7 +114,7 @@ export function usePortfolioData() {
           experience: experienceText,
           specialization:
             profileRow?.specialization || ABOUT_DATA.specialization,
-          cvUrl: profileRow?.cv_url || ABOUT_DATA.cvUrl,
+          cvUrl: ABOUT_DATA.cvUrl,
           cvLabel: ABOUT_DATA.cvLabel,
           inventory:
             (skillsRes.data ?? []).length > 0
@@ -138,8 +138,8 @@ export function usePortfolioData() {
                 role: item.role,
                 process: item.process,
                 result: item.result,
-                demoUrl: item.demo_url || '#',
-                githubUrl: item.github_url || '#',
+                demoUrl: item.demo_url || '',
+                githubUrl: item.github_url || '',
               }))
             : QUESTS_DATA;
 

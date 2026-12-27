@@ -57,7 +57,7 @@ const PLANET_VARIANTS = {
     flip: false,
     hue: '265deg',
   },
-  'satelit-komunikasi': {
+  'mission-control': {
     src: planet2Webp,
     widthMobile: '155px',
     widthDesktop: '240px',
@@ -93,7 +93,7 @@ const FOREGROUND_OBJECTS = {
     { src: asteroid2Png, wMobile: '38px', wDesktop: '52px', pos: { right: '3%', bottom: '18%' } },
     { src: asteroid1Png, wMobile: '36px', wDesktop: '50px', pos: { left: '4%', bottom: '22%' }, desktopOnly: true },
   ],
-  'satelit-komunikasi': [
+  'mission-control': [
     { src: satelitPng, wMobile: '48px', wDesktop: '72px', pos: { right: '3%', bottom: '18%' } },
     { src: asteroid2Png, wMobile: '36px', wDesktop: '50px', pos: { left: '3%', bottom: '20%' }, desktopOnly: true },
   ],

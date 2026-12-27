@@ -6,17 +6,17 @@ import styles from './LevelNav.module.css';
 const ALL_NAV_ITEMS = [
   { levelId: 'planet-asal', label: 'Tentang', href: '#planet-asal' },
   { levelId: 'sabuk-asteroid', label: 'Karya', href: '#sabuk-asteroid' },
-  { levelId: 'galeri-magang', label: 'Magang', href: '#galeri-magang' },
-  { levelId: 'sertifikasi', label: 'Sertifikasi', href: '#sertifikasi' },
+  { levelId: 'galeri-magang', label: 'Galeri', href: '#galeri-magang' },
+  { levelId: 'sertifikasi', label: 'Sertifikat', href: '#sertifikasi' },
   {
     levelId: 'stasiun-luar-angkasa',
     label: 'Layanan',
     href: '#stasiun-luar-angkasa',
   },
   {
-    levelId: 'satelit-komunikasi',
+    levelId: 'mission-control',
     label: 'Kontak',
-    href: '#satelit-komunikasi',
+    href: '#mission-control',
   },
 ];
 

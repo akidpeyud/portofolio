@@ -34,7 +34,11 @@ async function convertPdfToJpg(pdfPath, jpgPath) {
     .jpeg({ quality: 86, mozjpeg: true })
     .toFile(jpgPath);
 
-  await pdf.destroy();
+  if (typeof pdf.destroy === 'function') {
+    await pdf.destroy();
+  } else if (typeof loadingTask.destroy === 'function') {
+    await loadingTask.destroy();
+  }
 }
 
 async function main() {
